@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Caprezze Food · Pedidos</title>
+<meta name="claude:search" content="Site de pedidos da pizzaria Caprezze Food: o cliente monta a pizza média ou grande com até dois sabores e borda, adiciona bebidas, preenche entrega e pagamento e envia o pedido pronto para o WhatsApp da loja. Visual escuro com vermelho, estilo app de delivery, sem comissão por pedido.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#121212;--card:#1c1c1c;--card2:#262626;--line:#2f2f2f;--txt:#f4f1ea;--mut:#a29d94;--red:#e2231a;--red2:#ff4a3d;--ok:#2fbf71;--gold:#f2b632}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--txt);font:15px/1.45 Inter,system-ui,sans-serif;padding-bottom:96px}
+button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
+img{display:block}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+header.hero{background:radial-gradient(120% 90% at 50% 0%,#3a0d0a 0%,var(--bg) 70%);padding:28px 0 18px;text-align:center}
+.logo{width:92px;height:92px;border-radius:50%;margin:0 auto 10px;object-fit:cover;border:3px solid var(--red);background:#000}
+h1{font-family:'Baloo 2';font-size:30px;line-height:1}
+.slogan{color:var(--gold);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-top:4px}
+.status{display:inline-flex;gap:6px;align-items:center;margin-top:12px;font-size:13px;color:var(--mut);background:var(--card);padding:6px 12px;border-radius:99px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+nav.tabs{position:sticky;top:0;z-index:5;background:rgba(18,18,18,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
+nav.tabs button{white-space:nowrap;padding:8px 14px;border-radius:99px;background:var(--card);font-weight:600;font-size:13px;color:var(--mut)}
+nav.tabs button.on{background:var(--red);color:#fff}
+.search{margin:14px 0 4px;display:flex;align-items:center;gap:8px;background:var(--card);border-radius:12px;padding:0 12px}
+.search input{flex:1;background:none;border:0;color:var(--txt);font:inherit;padding:12px 0;outline:none}
+h2{font-family:'Baloo 2';font-size:22px;margin:22px 0 10px}
+.sizes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.size{background:var(--card);border:2px solid transparent;border-radius:14px;padding:14px;text-align:left}
+.size.on{border-color:var(--red);background:#2a1513}
+.size b{font-family:'Baloo 2';font-size:20px;display:block}
+.size small{color:var(--mut)}
+.hint{color:var(--mut);font-size:13px;margin:10px 0 0}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:14px;padding:10px;text-align:left;width:100%;border:2px solid transparent}
+.item.sel{border-color:var(--red);background:#2a1513}
+.item img,.ph{width:72px;height:72px;border-radius:10px;object-fit:cover;flex:none;background:var(--card2)}
+.ph{display:grid;place-items:center;font-size:30px}
+.item .tx{flex:1;min-width:0}
+.item .nm{font-weight:700}
+.item .ds{color:var(--mut);font-size:12.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .pr{font-weight:700;color:var(--gold);white-space:nowrap}
+.tag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:2px 6px;border-radius:4px;background:var(--card2);color:var(--mut);margin-left:6px;vertical-align:middle}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%)}
+.bar .wrap{padding:0}
+.btn{width:100%;background:var(--red);color:#fff;font-weight:700;border-radius:14px;padding:15px 18px;display:flex;justify-content:space-between;align-items:center;font-size:16px}
+.btn:disabled{background:#3a3a3a;color:#777}
+.btn.ghost{background:var(--card2)}
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center}
+.sheet.open{display:flex}
+.panel{background:var(--bg);width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px 16px 110px;position:relative}
+.panel h3{font-family:'Baloo 2';font-size:24px}
+.x{position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--card2);font-size:18px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row small{color:var(--mut);display:block}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:30px;height:30px;border-radius:8px;background:var(--card2);font-weight:700}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 0 4px}
+input,textarea,select{width:100%;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:12px;font:inherit}
+textarea{min-height:64px;resize:vertical}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{background:var(--card);border:2px solid transparent;border-radius:10px;padding:11px;font-weight:600}
+.seg button.on{border-color:var(--red);background:#2a1513}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:18px;margin-top:14px}
+.note{font-size:12.5px;color:var(--mut);margin-top:10px}
+.toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:var(--card2);padding:10px 16px;border-radius:10px;z-index:40;display:none;font-weight:600}
+.empty{color:var(--mut);text-align:center;padding:30px 0}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <img class="logo" id="logo" alt="Caprezze Food">
+  <h1 id="nome">Caprezze Food</h1>
+  <div class="slogan" id="slogan"></div>
+  <div class="status"><span class="dot"></span><span>Delivery e retirada · pedido mín. <b id="min"></b></span></div>
+</div></header>
+
+<nav class="tabs"><div class="wrap">
+  <button class="on" data-go="sec-pizza">Monte sua pizza</button>
+  <button data-go="sec-bebidas">Bebidas</button>
+</div></nav>
+
+<main class="wrap">
+  <section id="sec-pizza">
+    <h2>1. Escolha o tamanho</h2>
+    <div class="sizes" id="sizes"></div>
+
+    <h2>2. Escolha até 2 sabores</h2>
+    <div class="seg" id="filtro" style="grid-template-columns:repeat(4,1fr)">
+      <button class="on" data-f="">Todos</button><button data-f="salgada">Tradicional</button><button data-f="especial">Especial</button><button data-f="doce">Doce</button>
+    </div>
+    <div class="search"><span>🔎</span><input id="q" placeholder="Buscar sabor ou ingrediente"></div>
+    <p class="hint">Meio a meio: vale o preço do sabor mais caro.</p>
+    <div class="list" id="sabores" style="margin-top:10px"></div>
+
+    <h2>3. Borda (opcional)</h2>
+    <div class="list" id="bordas"></div>
+  </section>
+
+  <section id="sec-bebidas">
+    <h2>Bebidas</h2>
+    <div class="list" id="bebidas"></div>
+  </section>
+</main>
+
+<div class="bar"><div class="wrap" id="barbox"></div></div>
+
+<div class="sheet" id="cartSheet"><div class="panel">
+  <button class="x" onclick="closeSheet()">✕</button>
+  <h3>Seu pedido</h3>
+  <div id="cartItems"></div>
+  <label>Como quer receber?</label>
+  <div class="seg" id="modo"><button class="on" data-m="entrega">Entrega</button><button data-m="retirada">Retirada</button></div>
+  <label for="cNome">Seu nome</label><input id="cNome" autocomplete="name">
+  <label for="cTel">WhatsApp</label><input id="cTel" inputmode="tel" autocomplete="tel" placeholder="(35) 99999-9999">
+  <div id="endBox">
+    <label for="cEnd">Endereço completo</label><input id="cEnd" autocomplete="street-address" placeholder="Rua, número, bairro">
+    <label for="cRef">Ponto de referência</label><input id="cRef">
+  </div>
+  <label>Pagamento</label>
+  <div class="seg" id="pag" style="grid-template-columns:1fr"><button data-p="online">Pagar agora (Pix ou cartão)</button><button data-p="entrega_cartao">Cartão na entrega</button><button data-p="dinheiro">Dinheiro</button></div>
+  <div id="trocoBox" style="display:none"><label for="cTroco">Troco para quanto?</label><input id="cTroco" inputmode="decimal"></div>
+  <label for="cObs">Observações</label><textarea id="cObs" placeholder="Ex.: sem cebola, interfone quebrado…"></textarea>
+  <div class="tot"><span>Subtotal</span><span id="sub"></span></div>
+  <p class="note" id="taxaNote">Taxa de entrega confirmada pela loja no WhatsApp.</p>
+  <div class="bar" style="position:sticky;bottom:-110px;padding:16px 0 0;margin-top:10px"><button class="btn" id="finalizar">Finalizar pedido <span id="finTot"></span></button></div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== CONFIG DA LOJA (multi-cliente: só trocar este bloco) ===== */
+const CONFIG = {
+  whatsapp: "5535991695069",          // Caprezze: (35) 99169-5069
+  infinitepayHandle: "",              // TODO: InfiniteTag da Caprezze (sem $). Vazio = pagamento online desativado
+  apiPedidos: "",                     // TODO fase 2: endpoint que salva o pedido, gera checkout e alimenta o painel/impressão
+  retornoUrl: location.href.split('#')[0]
+};
+const DATA = {"loja":{"nome":"Caprezze Food","slogan":"Sabor que Conquista","instagram":"@caprezzepizzaria_food","logo":"https://client-assets.anota.ai/establishment-logos/6658741d8aca6c00124e7db81789652086160blob","pedido_minimo":20.0,"cashback_anotaai":"2%","pagamentos_online":["Pix","Cartão de crédito"],"pagamentos_entrega":["Dinheiro","Cartão"]},"tamanhos":[{"id":"M","nome":"Média","fatias":6,"max_sabores":2},{"id":"G","nome":"Grande","fatias":8,"max_sabores":2}],"regra_meio_a_meio":"cobra o sabor mais caro (padrão Anota AI; confirmar com a loja)","sabores":[{"nome":"Quatro Queijos","descricao":"Molho ao sugo, mussarela, provolone, parmesão, catupiry, azeitonas pretas e orégano.","preco":{"M":58,"G":69},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789601341110blob","tipo":"salgada"},{"nome":"Picanha ao Cinco Queijos","descricao":"Molho ao sugo, mussarela, picanha, provolone, parmesão, gorgonzola, catupiry, azeitonas e orégano.","preco":{"M":65,"G":85},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789603143650blob","tipo":"especial"},{"nome":"Vulcanica Quatro Amores","descricao":"Chocolate branco, chocolate preto, geleia de morango, creme de avelã, borda vulcão de chocolate e morangos.","preco":{"M":75,"G":95},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789604522092blob","tipo":"doce"},{"nome":"Picanha Acebolada","descricao":"Molho ao sugo, mussarela, picanha acebolada, azeitonas e orégano.","preco":{"M":65,"G":85},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789604783893blob","tipo":"especial"},{"nome":"Filé Mignon","descricao":"Molho ao sugo, mussarela, filé-mignon, catupiry, alho frito, azeitonas e orégano.","preco":{"M":65,"G":85},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789609046613blob","tipo":"especial"},{"nome":"Master Pizza","descricao":"Molho ao sugo, mussarela, calabresa, presunto de parma, queijo brie, crispy de alho-poró, finalização com geleia de pimenta, azeitonas pretas e orégano.","preco":{"M":65,"G":85},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789607734555blob","tipo":"especial"},{"nome":"D'Parma","descricao":"Molho ao sugo, mussarela, queijo brie, finalização com presunto de parma em flor com manjericão, azeitonas pretas e orégano.","preco":{"M":65,"G":85},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789599258404blob","tipo":"especial"},{"nome":"Strogonoff","descricao":"Molho ao sugo, mussarela, strogonoff de frango, palmito, champignon, batata palha, azeitonas e orégano.","preco":{"M":65,"G":85},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789601626121blob","tipo":"especial"},{"nome":"Costela Barbecue","descricao":"Molho de tomate, mussarela, costela desfiada, cream cheese, molho barbecue, tomate cereja, cebola roxa, cebolinha, azeitona e orégano.","preco":{"M":75,"G":95},"img":null,"tipo":"especial"},{"nome":"Contra Filé ao Alho","descricao":"Molho ao sugo, mussarela, contra-filé, cebola, alho frito, azeitonas e orégano.","preco":{"M":65,"G":85},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789602675338blob","tipo":"especial"},{"nome":"Contra Filé Acebolado","descricao":"Molho ao sugo, mussarela, contra-filé acebolado, azeitonas e orégano.","preco":{"M":65,"G":85},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789608292061blob","tipo":"especial"},{"nome":"Salmão ao Maracujá","descricao":"Molho de tomate, mussarela, salmão, cream cheese, cebolinha, finalização com geleia de maracujá, azeitonas pretas e orégano.","preco":{"M":65,"G":85},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789602209818blob","tipo":"especial"},{"nome":"Salmão ao Tarê","descricao":"Molho de tomate, mussarela, salmão, cream cheese, cebolinha, molho tarê, azeitonas pretas e orégano.","preco":{"M":65,"G":85},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789605668017blob","tipo":"especial"},{"nome":"Teppan de Salmão","descricao":"Molho ao sugo, mussarela, salmão grelhado em cubos, brócolis, ervilha, champignon, cebola roxa, azeitonas pretas e orégano.","preco":{"M":75,"G":95},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789604445088blob","tipo":"especial"},{"nome":"Camarão Paulista","descricao":"Molho ao sugo, mussarela, camarão no azeite, alho frito, azeitonas pretas e orégano.","preco":{"M":65,"G":85},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789602399626blob","tipo":"especial"},{"nome":"Camarão com Brócolis","descricao":"Molho de tomate, mussarela, brócolis, camarão, champignon, cebola, azeitonas pretas e orégano.","preco":{"M":65,"G":85},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789604672120blob","tipo":"especial"},{"nome":"Cecília","descricao":"Molho ao sugo, mussarela de búfala, alho-poró, cream cheese, tomatinho cereja, azeitonas e orégano.","preco":{"M":65,"G":85},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789608142502blob","tipo":"especial"},{"nome":"Camarão","descricao":"Molho de tomate, mussarela, camarão ao molho, catupiry, azeitonas pretas e orégano.","preco":{"M":65,"G":85},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789605373965blob","tipo":"especial"},{"nome":"Carne Seca","descricao":"Molho ao sugo, mussarela, carne seca, catupiry, tomate, cebola, azeitonas e orégano.","preco":{"M":65,"G":85},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789601939219blob","tipo":"especial"},{"nome":"Carne Seca Especial","descricao":"Molho ao sugo, mussarela, carne seca, cream cheese, cebola roxa, pimenta biquinho, azeitonas e orégano.","preco":{"M":65,"G":85},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789599821931blob","tipo":"especial"},{"nome":"Rúcula","descricao":"Molho ao sugo, mussarela de búfala, tomate seco, rúcula, azeitonas e orégano.","preco":{"M":65,"G":85},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789599958595blob","tipo":"especial"},{"nome":"Shimeji","descricao":"Molho ao sugo, mussarela, shimeji, gergelim, cebolinha, manjericão, azeitonas pretas e orégano.","preco":{"M":65,"G":85},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789599753692blob","tipo":"especial"},{"nome":"Oriental","descricao":"Molho ao sugo, mussarela, salmão, shimeji, cream cheese, cebolinha, finalização com molho tarê, azeitonas pretas e orégano.","preco":{"M":75,"G":95},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789602902217blob","tipo":"especial"},{"nome":"Caprezze","descricao":"Molho ao sugo, mussarela de búfala, tomate cereja, manjericão, azeitonas pretas e orégano.","preco":{"M":65,"G":85},"img":null,"tipo":"especial"},{"nome":"Frango Catupiry","descricao":"Molho ao sugo, mussarela, frango, catupiry, milho, azeitonas e orégano.","preco":{"M":42,"G":59},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789600732664blob","tipo":"salgada"},{"nome":"Americana","descricao":"Molho de tomate, mussarela, calabresa, ovos, cebola, bacon, azeitona e orégano.","preco":{"M":58,"G":69},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789598795850blob","tipo":"salgada"},{"nome":"Frango","descricao":"Molho ao sugo, mussarela, frango, azeitonas e orégano.","preco":{"M":42,"G":55},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789599041449blob","tipo":"salgada"},{"nome":"Fran-Palha","descricao":"Molho ao sugo, mussarela, frango, catupiry, bacon, batata palha, azeitonas e orégano.","preco":{"M":58,"G":69},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789605574547blob","tipo":"salgada"},{"nome":"Frango Cheddar","descricao":"Molho ao sugo, mussarela, frango, cheddar, bacon, azeitonas e orégano.","preco":{"M":58,"G":69},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789601190843blob","tipo":"salgada"},{"nome":"Toscana","descricao":"Molho ao sugo, mussarela, calabresa, palmito, bacon, tomate, cebola, azeitonas e orégano.","preco":{"M":58,"G":69},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789599665360blob","tipo":"salgada"},{"nome":"Francesa","descricao":"Molho ao sugo, mussarela, presunto, palmito, catupiry, bacon, parmesão, azeitonas e orégano.","preco":{"M":58,"G":69},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789602738355blob","tipo":"salgada"},{"nome":"Fogazetta","descricao":"Molho ao sugo, mussarela, cebola, alho frito, azeitona preta e orégano.","preco":{"M":58,"G":69},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789600541776blob","tipo":"salgada"},{"nome":"Bacon","descricao":"Molho de tomate, mussarela, bacon, tomate, cebola, azeitona e orégano.","preco":{"M":58,"G":69},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789600078580blob","tipo":"salgada"},{"nome":"Cinco Queijos","descricao":"Molho ao sugo, mussarela, provolone, parmesão, gorgonzola, catupiry, azeitonas pretas e orégano.","preco":{"M":58,"G":69},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789600908419blob","tipo":"salgada"},{"nome":"Canadense","descricao":"Molho de tomate, mussarela, lombo canadense, catupiry, azeitonas e orégano.","preco":{"M":58,"G":69},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789601315638blob","tipo":"salgada"},{"nome":"Portuguesa","descricao":"Molho ao sugo, mussarela, presunto, palmito, ervilha, ovos, tomate, cebola, azeitonas e orégano.","preco":{"M":58,"G":69},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789601072357blob","tipo":"salgada"},{"nome":"À Moda","descricao":"Molho de tomate, mussarela, presunto, calabresa, pimentão, cebola, bacon, azeitona e orégano.","preco":{"M":58,"G":69},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789601824922blob","tipo":"salgada"},{"nome":"Paulistana","descricao":"Molho de tomate, mussarela, presunto, palmito, tomate, cebola, bacon, azeitona e orégano.","preco":{"M":58,"G":69},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789602024144blob","tipo":"salgada"},{"nome":"Pizzaiolo","descricao":"Molho ao sugo, mussarela, calabresa, frango, palmito, catupiry, azeitonas e orégano.","preco":{"M":58,"G":69},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789601692842blob","tipo":"salgada"},{"nome":"Janete","descricao":"Molho de tomate, mussarela, presunto, calabresa, salame, bacon, azeitona e orégano.","preco":{"M":58,"G":69},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789601536599blob","tipo":"salgada"},{"nome":"Brócolis","descricao":"Molho de tomate, mussarela, brócolis, palmito, catupiry, parmesão, champignon, bacon, azeitona e orégano.","preco":{"M":58,"G":69},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789602260286blob","tipo":"salgada"},{"nome":"Calabresa Brie","descricao":"Molho ao sugo, mussarela, calabresa, cebola roxa, queijo brie, finalização com mel, azeitonas pretas e orégano.","preco":{"M":58,"G":69},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789602583995blob","tipo":"salgada"},{"nome":"Abobrinha","descricao":"Molho de tomate, mussarela, abobrinha, parmesão, azeitona e orégano.","preco":{"M":58,"G":69},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789603263910blob","tipo":"salgada"},{"nome":"Surreal","descricao":"Molho ao sugo, mussarela, calabresa, frango, pepperoni, cheddar, bacon, azeitonas pretas e orégano.","preco":{"M":65,"G":85},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789602824067blob","tipo":"especial"},{"nome":"Marguerita","descricao":"Molho de tomate, mussarela, tomatinho cereja, parmesão, manjericão, azeitonas pretas e orégano.","preco":{"M":58,"G":69},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789603351730blob","tipo":"salgada"},{"nome":"Vegetariana","descricao":"Molho ao sugo, mussarela, palmito, milho, ervilha, champignon, tomate, pimentão, cebola, ricota, azeitonas pretas e orégano.","preco":{"M":58,"G":69},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789603723132blob","tipo":"salgada"},{"nome":"Brócolis à Portuguesa","descricao":"Molho de tomate, mussarela, brócolis, palmito, ovos, ervilhas, cebola, azeitona e orégano.","preco":{"M":58,"G":69},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789603830381blob","tipo":"salgada"},{"nome":"Mexicana","descricao":"Molho ao sugo, mussarela, calabresa moída com pimenta dedo-de-moça, cheddar, doritos, azeitonas e orégano.","preco":{"M":58,"G":69},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789603955405blob","tipo":"salgada"},{"nome":"Picante","descricao":"Molho ao sugo, mussarela, calabresa, salame, ovos, cebola, molho de pimenta, azeitonas e orégano.","preco":{"M":58,"G":69},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789603503859blob","tipo":"salgada"},{"nome":"Palmito","descricao":"Molho de tomate, mussarela, palmito ao molho branco, azeitonas pretas e orégano.","preco":{"M":58,"G":69},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789603403607blob","tipo":"salgada"},{"nome":"Peito de Peru Especial","descricao":"Molho ao sugo, mussarela, peito de peru, palmito, champignon, catupiry, bacon, azeitonas e orégano.","preco":{"M":58,"G":69},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789604055998blob","tipo":"salgada"},{"nome":"Napolitana","descricao":"Molho de tomate, mussarela, tomatinho cereja, parmesão, manjericão, alho frito, azeitonas pretas e orégano.","preco":{"M":58,"G":69},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789603083110blob","tipo":"salgada"},{"nome":"Baiana","descricao":"Molho de tomate, mussarela, calabresa, ovos, tomate, pimentão, cebola, molho de pimenta, azeitona e orégano.","preco":{"M":58,"G":69},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789604256203blob","tipo":"salgada"},{"nome":"Obra Prima","descricao":"Molho de tomate, mussarela, presunto, palmito, champignon, catupiry, azeitona e orégano.","preco":{"M":58,"G":69},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789604175919blob","tipo":"salgada"},{"nome":"Milhopiry","descricao":"Molho ao sugo, mussarela, milho, catupiry, bacon, azeitonas e orégano.","preco":{"M":58,"G":69},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789604870143blob","tipo":"salgada"},{"nome":"Alho Poró","descricao":"Molho de tomate, mussarela, alho-poró, tomate seco, azeitona e orégano.","preco":{"M":58,"G":69},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789604597443blob","tipo":"salgada"},{"nome":"Peito de Peru","descricao":"Molho de tomate, mussarela, peito de peru, alho-poró, cream cheese, azeitonas pretas e orégano.","preco":{"M":58,"G":69},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789605075520blob","tipo":"salgada"},{"nome":"Mussarela","descricao":"Molho de tomate, mussarela, tomate, azeitonas pretas e orégano.","preco":{"M":42,"G":59},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789605283271blob","tipo":"salgada"},{"nome":"Milho","descricao":"Molho de tomate, mussarela, milho, champignon, bacon, azeitona e orégano.","preco":{"M":58,"G":69},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789605434585blob","tipo":"salgada"},{"nome":"Filé Mignon ao Molho Madeira","descricao":"Molho ao sugo, mussarela, filé-mignon ao molho madeira, champignon, azeitonas e orégano.","preco":{"M":75,"G":95},"img":null,"tipo":"especial"},{"nome":"Calabresa com Catupiry","descricao":"Molho ao sugo, mussarela, calabresa, catupiry, cebola, azeitonas e orégano.","preco":{"M":58,"G":69},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789605768241blob","tipo":"salgada"},{"nome":"Maravilha","descricao":"Molho de tomate, mussarela, peito de peru, frango, catupiry, alcaparras, tomate, azeitona e orégano.","preco":{"M":58,"G":69},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789605839433blob","tipo":"salgada"},{"nome":"Abacaxi","descricao":"Mussarela, abacaxi, canela com açúcar e leite condensado.","preco":{"M":42,"G":59},"img":null,"tipo":"doce"},{"nome":"Salaminho","descricao":"Molho ao sugo, mussarela, salame, palmito, catupiry, azeitonas e orégano.","preco":{"M":58,"G":69},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789605904379blob","tipo":"salgada"},{"nome":"Doritos Cheddar","descricao":"Molho ao sugo, mussarela, doritos, cheddar, bacon, azeitonas e orégano.","preco":{"M":58,"G":69},"img":null,"tipo":"salgada"},{"nome":"Mineira","descricao":"Molho de tomate, mussarela, calabresa, milho, tomate, cebola, bacon, azeitona e orégano.","preco":{"M":58,"G":69},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789606134257blob","tipo":"salgada"},{"nome":"Picanha ao Alho","descricao":"Molho ao sugo, mussarela, picanha, cebola, catupiry, alho frito, azeitonas e orégano.","preco":{"M":65,"G":85},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789606242506blob","tipo":"especial"},{"nome":"Light","descricao":"Molho de tomate, mussarela, brócolis, palmito, milho, ervilhas, tomate, ricota, parmesão, azeitona e orégano.","preco":{"M":58,"G":69},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789607652424blob","tipo":"salgada"},{"nome":"Alho","descricao":"Molho de tomate, mussarela, alho frito, azeitona e orégano.","preco":{"M":42,"G":50},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789607458338blob","tipo":"salgada"},{"nome":"Peruana","descricao":"Molho ao sugo, mussarela, atum, palmito, ervilha, cebola, azeitonas pretas e orégano.","preco":{"M":58,"G":69},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789607800084blob","tipo":"salgada"},{"nome":"Canadense Especial","descricao":"Molho ao sugo, mussarela, lombo canadense, tomate, cebola roxa, azeitonas pretas e orégano.","preco":{"M":58,"G":69},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789607913551blob","tipo":"salgada"},{"nome":"Itália","descricao":"Molho de tomate, mussarela, lombo canadense, frango, catupiry, tomate, azeitona e orégano.","preco":{"M":58,"G":69},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789607997194blob","tipo":"salgada"},{"nome":"Atum","descricao":"Molho de tomate, mussarela, atum, catupiry, tomate, cebola, azeitona e orégano.","preco":{"M":58,"G":69},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789608221419blob","tipo":"salgada"},{"nome":"Pepperoni","descricao":"Molho ao sugo, mussarela, pepperoni, catupiry, cebola, azeitonas pretas e orégano.","preco":{"M":58,"G":69},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789608385412blob","tipo":"salgada"},{"nome":"À Grega","descricao":"Molho de tomate, mussarela, presunto, batata palha, azeitona e orégano.","preco":{"M":48,"G":56},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789608627813blob","tipo":"salgada"},{"nome":"Calabresa","descricao":"Molho de tomate, mussarela, calabresa, cebola, azeitona e orégano.","preco":{"M":42,"G":50},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789608055493blob","tipo":"salgada"},{"nome":"Presunto","descricao":"Molho de tomate, mussarela, presunto, tomate, cebola, azeitona e orégano.","preco":{"M":42,"G":50},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789608472493blob","tipo":"salgada"},{"nome":"Peito de Peru com Cheddar","descricao":"Molho ao sugo, mussarela, peito de peru, cheddar, bacon, azeitonas e orégano.","preco":{"M":58,"G":69},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789608702269blob","tipo":"salgada"},{"nome":"Abacaxi Nevado","descricao":"Abacaxi e chocolate branco ao leite maçaricado.","preco":{"M":58,"G":69},"img":null,"tipo":"doce"},{"nome":"Agridoce","descricao":"Molho de tomate, mussarela, peito de peru, cream cheese, alho-poró, geleia de amora, azeitona e orégano.","preco":{"M":65,"G":85},"img":null,"tipo":"especial"},{"nome":"Hot Couve","descricao":"Molho ao sugo, mussarela, salmão grelhado, couve crispy, cream cheese, tarê, cebolinha, azeitona e orégano.","preco":{"M":75,"G":95},"img":null,"tipo":"especial"},{"nome":"Pernil ao Vinagrete","descricao":"Molho de tomate, mussarela, pernil desfiado defumado, vinagrete, pimenta biquinho, cebolinha, azeitona e orégano.","preco":{"M":65,"G":85},"img":null,"tipo":"especial"},{"nome":"Morango ao Ninho","descricao":"Chocolate branco cremoso, morango e leite Ninho nevado.","preco":{"M":42,"G":59},"img":null,"tipo":"doce"},{"nome":"Banana","descricao":"Mussarela, banana, canela com açúcar e leite condensado.","preco":{"M":39,"G":59},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789600995389blob","tipo":"doce"},{"nome":"Chocolate ao Leite","descricao":"Chocolate ao leite e morangos.","preco":{"M":42,"G":59},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789606046386blob","tipo":"doce"},{"nome":"Amor Perfeito","descricao":"Chocolate preto, chocolate branco e cereja.","preco":{"M":58,"G":69},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789605195976blob","tipo":"doce"},{"nome":"Banana com Chocolate","descricao":"Mussarela, banana, chocolate branco e açúcar com canela.","preco":{"M":65,"G":85},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789607387356blob","tipo":"doce"},{"nome":"Vulcanica Dois Amores","descricao":"Chocolate preto, chocolate branco, borda vulcão de chocolate e morangos.","preco":{"M":65,"G":85},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789607524984blob","tipo":"doce"},{"nome":"Ferrero Rocher","descricao":"Nutella, castanha de caju triturada, morango e Ferrero Rocher.","preco":{"M":84,"G":120},"img":null,"tipo":"doce"},{"nome":"Kinder Bueno","descricao":"Creme artesanal de Ninho, morangos, avelã e Kinder Bueno.","preco":{"M":80,"G":115},"img":null,"tipo":"doce"},{"nome":"Magnífica de Uva","descricao":"Creme artesanal de Ninho, uvas verdes, avelã e leite Ninho polvilhado.","preco":{"M":65,"G":90},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789608773367blob","tipo":"doce"},{"nome":"Raffaello","descricao":"Brigadeiro de Ninho artesanal, Raffaello, morango e coco em flocos.","preco":{"M":84,"G":120},"img":null,"tipo":"doce"},{"nome":"Pistache","descricao":"Creme de pistache, leitinho, morango e castanha de caju.","preco":{"M":65,"G":85},"img":null,"tipo":"doce"},{"nome":"M&M's","descricao":"Chocolate ao leite com M&M's.","preco":{"M":58,"G":69},"img":"https://client-assets.anota.ai/produtos/6658741d8aca6c00124e7db8/-1789599511595blob","tipo":"doce"}],"bordas":[{"nome":"Borda recheada com Catupiry","preco":18},{"nome":"Borda recheada com Chocolate ao Leite e Chocolate Branco","preco":18},{"nome":"Borda recheada com Pistache","preco":30},{"nome":"Borda recheada com Creme de Avelã","preco":18},{"nome":"Borda recheada com Presunto e Mussarela","preco":20},{"nome":"Borda recheada com Carne Seca com Catupiry","preco":25},{"nome":"Borda recheada com Frango e Catupiry","preco":20},{"nome":"Borda recheada com Cheddar","preco":18},{"nome":"Borda recheada com Mussarela","preco":20},{"nome":"Borda recheada com Cream Cheese","preco":18},{"nome":"Borda recheada com Catupiry com Cheddar","preco":18},{"nome":"Borda recheada com Chocolate ao Leite","preco":18},{"nome":"Borda recheada com Chocolate Branco","preco":18}],"bebidas":[{"nome":"Coca-Cola 2 litros","preco":16.0},{"nome":"Guaraná Antarctica 2 litros","preco":16.0}]};
+/* ================================================================= */
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const st={tam:'G',sab:[],borda:null,filtro:'',q:'',cart:[],modo:'entrega',pag:CONFIG.infinitepayHandle?'online':'entrega_cartao'};
+if(!CONFIG.infinitepayHandle){document.querySelector('#pag [data-p="online"]').remove()}
+try{const s=JSON.parse(localStorage.getItem('cz_cart')||'null');if(Array.isArray(s))st.cart=s}catch(e){}
+const save=()=>{try{localStorage.setItem('cz_cart',JSON.stringify(st.cart))}catch(e){}};
+
+$('#logo').onerror=function(){this.style.visibility='hidden'};$('#logo').src=DATA.loja.logo;$('#slogan').textContent=DATA.loja.slogan;$('#min').textContent=brl(DATA.loja.pedido_minimo);
+
+function renderSizes(){
+  $('#sizes').innerHTML=DATA.tamanhos.map(t=>{
+    const min=Math.min(...DATA.sabores.map(s=>s.preco[t.id]));
+    return `<button class="size ${st.tam===t.id?'on':''}" data-t="${t.id}"><b>${t.nome}</b><small>${t.fatias} fatias · até ${t.max_sabores} sabores<br>a partir de ${brl(min)}</small></button>`}).join('');
+}
+function renderSabores(){
+  const q=st.q.trim().toLowerCase();
+  const list=DATA.sabores.map((s,i)=>({...s,i})).filter(s=>(!st.filtro||s.tipo===st.filtro)&&(!q||(s.nome+' '+s.descricao).toLowerCase().includes(q)));
+  $('#sabores').innerHTML=list.length?list.map(s=>{
+    const sel=st.sab.includes(s.i);
+    const tag=s.tipo==='especial'?'<span class="tag">especial</span>':s.tipo==='doce'?'<span class="tag">doce</span>':'';
+    const img=s.img?`<img loading="lazy" src="${s.img}" alt="" onerror="this.outerHTML='<div class=ph>🍕</div>'">`:`<div class="ph">🍕</div>`;
+    return `<button class="item ${sel?'sel':''}" data-s="${s.i}">${img}<div class="tx"><div class="nm">${sel?'✓ ':''}${s.nome}${tag}</div><div class="ds">${s.descricao}</div></div><div class="pr">${brl(s.preco[st.tam])}</div></button>`}).join(''):'<p class="empty">Nenhum sabor encontrado.</p>';
+}
+function renderBordas(){
+  $('#bordas').innerHTML=[{nome:'Sem borda recheada',preco:0},...DATA.bordas].map((b,i)=>{
+    const id=i-1, sel=st.borda===id||(st.borda===null&&id===-1);
+    return `<button class="item ${sel?'sel':''}" data-b="${id}" style="padding:12px 14px"><div class="tx"><div class="nm">${sel?'✓ ':''}${b.nome}</div></div><div class="pr">${b.preco?'+ '+brl(b.preco):''}</div></button>`}).join('');
+}
+function renderBebidas(){
+  $('#bebidas').innerHTML=DATA.bebidas.map((b,i)=>`<button class="item" data-bb="${i}" style="padding:12px 14px"><div class="ph" style="width:48px;height:48px;font-size:22px">🥤</div><div class="tx"><div class="nm">${b.nome}</div></div><div class="pr">${brl(b.preco)} ＋</div></button>`).join('');
+}
+const pizzaPreco=()=>{if(!st.sab.length)return 0;const base=Math.max(...st.sab.map(i=>DATA.sabores[i].preco[st.tam]));return base+(st.borda!=null&&st.borda>=0?DATA.bordas[st.borda].preco:0)};
+const subtotal=()=>st.cart.reduce((a,c)=>a+c.preco*c.qtd,0);
+const nItens=()=>st.cart.reduce((a,c)=>a+c.qtd,0);
+
+function renderBar(){
+  const p=pizzaPreco();
+  let h='';
+  if(st.sab.length){
+    const t=DATA.tamanhos.find(t=>t.id===st.tam).nome;
+    h+=`<button class="btn" id="addPizza" style="margin-bottom:8px"><span>Adicionar ${t} · ${st.sab.length} sabor${st.sab.length>1?'es':''}</span><span>${brl(p)}</span></button>`;
+  }
+  if(st.cart.length) h+=`<button class="btn ${st.sab.length?'ghost':''}" id="openCart"><span>Ver sacola (${nItens()})</span><span>${brl(subtotal())}</span></button>`;
+  $('#barbox').innerHTML=h;
+}
+function addPizza(){
+  const t=DATA.tamanhos.find(t=>t.id===st.tam);
+  const sab=st.sab.map(i=>DATA.sabores[i].nome);
+  const borda=st.borda!=null&&st.borda>=0?DATA.bordas[st.borda].nome:null;
+  st.cart.push({tipo:'pizza',nome:`Pizza ${t.nome} ${sab.length>1?'(meio a meio)':''}`.trim(),det:[sab.join(' / '),borda].filter(Boolean).join(' · '),preco:pizzaPreco(),qtd:1});
+  st.sab=[];st.borda=null;save();toast('Pizza adicionada à sacola');renderAll();
+}
+function addBebida(i){const b=DATA.bebidas[i];const ex=st.cart.find(c=>c.nome===b.nome);ex?ex.qtd++:st.cart.push({tipo:'bebida',nome:b.nome,det:'',preco:b.preco,qtd:1});save();toast(b.nome+' adicionada');renderBar()}
+function renderCart(){
+  $('#cartItems').innerHTML=st.cart.length?st.cart.map((c,i)=>`<div class="row"><div><b>${c.nome}</b><small>${c.det}</small><small>${brl(c.preco)}</small></div><div class="qty"><button data-dec="${i}">−</button><b>${c.qtd}</b><button data-inc="${i}">+</button></div></div>`).join(''):'<p class="empty">Sacola vazia.</p>';
+  $('#sub').textContent=brl(subtotal());$('#finTot').textContent=brl(subtotal());
+  $('#endBox').style.display=st.modo==='entrega'?'':'none';$('#taxaNote').style.display=st.modo==='entrega'?'':'none';
+  $('#trocoBox').style.display=st.pag==='dinheiro'?'':'none';
+  $$('#modo button').forEach(b=>b.classList.toggle('on',b.dataset.m===st.modo));
+  $$('#pag button').forEach(b=>b.classList.toggle('on',b.dataset.p===st.pag));
+}
+function renderAll(){renderSizes();renderSabores();renderBordas();renderBar()}
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast._t);toast._t=setTimeout(()=>e.style.display='none',1800)}
+function closeSheet(){$('#cartSheet').classList.remove('open')}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.t){st.tam=b.dataset.t;renderAll()}
+  else if(b.dataset.s!=null){const i=+b.dataset.s;const k=st.sab.indexOf(i);if(k>=0)st.sab.splice(k,1);else{if(st.sab.length>=2){toast('Máximo de 2 sabores');return}st.sab.push(i)}renderSabores();renderBar()}
+  else if(b.dataset.b!=null){st.borda=+b.dataset.b;renderBordas();renderBar()}
+  else if(b.dataset.bb!=null)addBebida(+b.dataset.bb);
+  else if(b.dataset.f!=null){st.filtro=b.dataset.f;$$('#filtro button').forEach(x=>x.classList.toggle('on',x===b));renderSabores()}
+  else if(b.dataset.go){$$('nav.tabs button').forEach(x=>x.classList.toggle('on',x===b));document.getElementById(b.dataset.go).scrollIntoView({behavior:'smooth'})}
+  else if(b.id==='addPizza')addPizza();
+  else if(b.id==='openCart'){renderCart();$('#cartSheet').classList.add('open')}
+  else if(b.dataset.inc!=null){st.cart[+b.dataset.inc].qtd++;save();renderCart();renderBar()}
+  else if(b.dataset.dec!=null){const i=+b.dataset.dec;if(--st.cart[i].qtd<=0)st.cart.splice(i,1);save();renderCart();renderBar();if(!st.cart.length)closeSheet()}
+  else if(b.dataset.m){st.modo=b.dataset.m;renderCart()}
+  else if(b.dataset.p){st.pag=b.dataset.p;renderCart()}
+  else if(b.id==='finalizar')finalizar();
+});
+$('#q').addEventListener('input',e=>{st.q=e.target.value;renderSabores()});
+$('#cartSheet').addEventListener('click',e=>{if(e.target.id==='cartSheet')closeSheet()});
+
+function msgWhats(num,pagoOnline){
+  const L=[`*NOVO PEDIDO #${num}* – Caprezze Food`,''];
+  st.cart.forEach(c=>{L.push(`${c.qtd}x ${c.nome} – ${brl(c.preco*c.qtd)}`);if(c.det)L.push(`   ${c.det}`)});
+  L.push('',`*Subtotal:* ${brl(subtotal())}`);
+  L.push(`*Cliente:* ${$('#cNome').value} · ${$('#cTel').value}`);
+  L.push(st.modo==='entrega'?`*Entrega:* ${$('#cEnd').value}${$('#cRef').value?' (ref.: '+$('#cRef').value+')':''}`:'*Retirada no balcão*');
+  const pg={online:pagoOnline?'Pago online ✅':'Pix/cartão online (aguardando)',entrega_cartao:'Cartão na entrega',dinheiro:'Dinheiro'+($('#cTroco').value?' – troco p/ '+$('#cTroco').value:'')}[st.pag];
+  L.push(`*Pagamento:* ${pg}`);
+  if($('#cObs').value)L.push(`*Obs.:* ${$('#cObs').value}`);
+  return L.join('\n');
+}
+async function finalizar(){
+  if(!st.cart.length)return;
+  if(subtotal()<DATA.loja.pedido_minimo){toast('Pedido mínimo: '+brl(DATA.loja.pedido_minimo));return}
+  if(!$('#cNome').value.trim()||$('#cTel').value.replace(/\D/g,'').length<10){toast('Preencha nome e WhatsApp');return}
+  if(st.modo==='entrega'&&!$('#cEnd').value.trim()){toast('Preencha o endereço');return}
+  const num=Date.now().toString(36).slice(-5).toUpperCase();
+  // Fase 2: com apiPedidos configurada, o backend salva o pedido, cria o checkout e o painel imprime ao confirmar o pagamento.
+  if(st.pag==='online'&&CONFIG.infinitepayHandle){
+    try{
+      const items=st.cart.map(c=>({quantity:c.qtd,price:Math.round(c.preco*100),description:(c.nome+' '+c.det).slice(0,120)}));
+      const r=await fetch('https://api.checkout.infinitepay.io/links',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({handle:CONFIG.infinitepayHandle,order_nsu:num,redirect_url:CONFIG.retornoUrl+'#pago-'+num,items})});
+      const j=await r.json();
+      if(j.url){try{sessionStorage.setItem('cz_msg_'+num,msgWhats(num,true))}catch(e){}location.href=j.url;return}
+    }catch(e){}
+    toast('Pagamento online indisponível agora — enviando pelo WhatsApp');
+  }
+  abrirWhats(msgWhats(num,false));
+}
+function abrirWhats(msg){
+  st.cart=[];save();closeSheet();renderAll();
+  const url=`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+  const d=document.createElement('div');d.className='sheet open';d.id='okSheet';
+  d.innerHTML=`<div class="panel" style="padding-bottom:28px;text-align:center"><div style="font-size:44px">🍕</div><h3>Pedido pronto!</h3><p class="note" style="margin:6px 0 16px">Toque abaixo pra enviar o pedido no WhatsApp da Caprezze.</p><a class="btn" style="justify-content:center;text-decoration:none" target="_blank" rel="noopener" href="${url}">Enviar no WhatsApp</a><button class="btn ghost" style="justify-content:center;margin-top:8px" onclick="this.closest('.sheet').remove()">Voltar ao cardápio</button></div>`;
+  document.getElementById('okSheet')?.remove();document.body.appendChild(d);
+}
+// Volta do checkout: manda o pedido pago pro WhatsApp da loja
+(function(){const m=location.hash.match(/^#pago-(\w+)/);if(!m)return;let msg=null;try{msg=sessionStorage.getItem('cz_msg_'+m[1])}catch(e){}
+  if(msg){toast('Pagamento recebido! Confirmando com a loja…');history.replaceState(null,'',location.pathname);setTimeout(()=>abrirWhats(msg),900)}})();
+
+renderAll();renderBebidas();
+</script>
+</body>
+</html>
