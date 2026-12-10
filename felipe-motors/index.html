@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Felipe Motors — Corretora de Automóveis em São Sebastião do Paraíso</title>
+<meta name="description" content="Felipe Motors, antiga Paraíso Motors: consultoria, intermediação e venda de carros seminovos em São Sebastião do Paraíso – MG. Financiamento, troca e cartão.">
+<meta property="og:title" content="Felipe Motors — Carro bom tem nome e sobrenome">
+<meta property="og:description" content="Consultoria, intermediação e venda de automóveis em São Sebastião do Paraíso – MG.">
+<meta property="og:image" content="https://felipemotors.com.br/img/s10.webp">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23E10600'/%3E%3Cg transform='translate(8 8) scale(.84)' fill='%23fff'%3E%3Cpolygon points='22,88 37,88 53,12 38,12'/%3E%3Cpolygon points='38,12 92,12 89,26 35,26'/%3E%3Cpolygon points='31,45 76,45 73,58 28,58'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --preto:#0B0B0C; --grafite:#161618; --grafite2:#1E1E21; --linha:#2E2E33;
+  --vermelho:#E10600; --vermelho-texto:#FF3B30; --branco:#F5F5F5; --cinza:#9A9AA3; --cinza-claro:#C9C9CF;
+  --display:'Archivo',system-ui,sans-serif; --texto:'Inter',system-ui,sans-serif;
+  --max:1200px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--preto);color:var(--branco);font-family:var(--texto);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.display{font-family:var(--display);font-weight:900;font-style:italic;font-stretch:125%;letter-spacing:-.01em;line-height:1}
+.kicker{font-family:var(--display);font-weight:700;font-style:italic;font-stretch:125%;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--vermelho-texto)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:4px;font-weight:600;font-size:16px;text-decoration:none;transition:background .2s,transform .2s,border-color .2s;cursor:pointer;border:0}
+.btn:active{transform:translateY(1px)}
+.btn-red{background:var(--vermelho);color:#fff}
+.btn-red:hover{background:#C00500}
+.btn-ghost{border:1px solid var(--linha);color:var(--branco);background:transparent}
+.btn-ghost:hover{border-color:var(--branco)}
+.btn svg{width:20px;height:20px;flex-shrink:0}
+:focus-visible{outline:2px solid var(--vermelho-texto);outline-offset:3px}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(11,11,12,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:38px;height:38px}
+.logo-txt{display:flex;flex-direction:column;gap:2px}
+.logo-txt b{font-family:var(--display);font-weight:900;font-style:italic;font-stretch:125%;font-size:22px;line-height:.9}
+.logo-txt span{font-family:var(--display);font-weight:700;font-style:italic;font-stretch:125%;font-size:9px;letter-spacing:.42em;color:var(--vermelho-texto)}
+.menu{display:flex;gap:28px;font-size:15px;font-weight:500}
+.menu a{text-decoration:none;color:var(--cinza-claro)}
+.menu a:hover{color:var(--branco)}
+.nav .btn{min-height:44px;padding:0 18px;font-size:15px}
+@media(max-width:860px){.menu{display:none}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--linha)}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;min-height:calc(100vh - 72px);max-height:820px;padding-top:64px;padding-bottom:64px}
+.hero h1{font-size:clamp(44px,6.4vw,84px);margin:18px 0 24px}
+.hero h1 em{font-style:inherit;color:var(--vermelho)}
+.hero p{font-size:19px;color:var(--cinza-claro);max-width:520px;margin:0 0 36px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero-media{position:relative;padding:24px 0 40px}
+.hero-media .stripe{position:absolute;top:-40px;bottom:-40px;background:var(--vermelho);transform:skewX(-12deg)}
+.hero-media .s1{left:8%;width:64px}
+.hero-media .s2{left:calc(8% + 84px);width:18px;opacity:.55}
+.hero-photo{position:relative;z-index:1;margin-left:auto;width:86%;aspect-ratio:4/5;max-height:620px;border-radius:6px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.hero-photo img{width:100%;height:100%;object-fit:cover}
+.hero-tag{position:absolute;left:0;bottom:12%;background:var(--preto);border:1px solid var(--linha);border-radius:6px;padding:16px 20px;z-index:2}
+.hero-tag small{display:block;color:var(--cinza);font-size:13px}
+.hero-tag strong{font-family:var(--display);font-style:italic;font-stretch:115%;font-weight:900;font-size:22px}
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;min-height:auto;max-height:none;padding-top:48px;padding-bottom:56px}
+  .hero-photo{width:88%;aspect-ratio:4/3.4}
+}
+
+/* pagamento */
+.pay{background:var(--grafite);border-bottom:1px solid var(--linha)}
+.pay ul{list-style:none;margin:0 auto;padding-top:22px;padding-bottom:22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pay li{display:flex;align-items:center;gap:12px;font-weight:600;font-size:15px}
+.pay svg{width:26px;height:26px;color:var(--vermelho-texto);flex-shrink:0}
+@media(max-width:860px){.pay ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+section{padding:104px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.sec-head h2{font-size:clamp(34px,4.4vw,54px);margin:12px 0 0}
+.sec-head p{margin:0;color:var(--cinza-claro);max-width:420px}
+
+/* estoque */
+.filtros{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.filtros button{font:inherit;font-size:15px;font-weight:500;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--linha);background:transparent;color:var(--cinza-claro);cursor:pointer}
+.filtros button[aria-pressed="true"]{background:var(--branco);color:var(--preto);border-color:var(--branco)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.grid{grid-template-columns:1fr}}
+.car{background:var(--grafite);border:1px solid var(--linha);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+.car:hover{border-color:#4A4A52;transform:translateY(-3px)}
+.car[hidden]{display:none}
+.car-img{position:relative;aspect-ratio:4/3;background:var(--grafite2);overflow:hidden}
+.car-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.car:hover .car-img img{transform:scale(1.04)}
+.badge{position:absolute;top:12px;left:12px;background:var(--vermelho);color:#fff;font-size:12px;font-weight:600;padding:5px 10px;border-radius:3px}
+.car-body{padding:20px 20px 22px;display:flex;flex-direction:column;gap:12px;flex:1}
+.car-body h3{margin:0;font-family:var(--display);font-style:italic;font-weight:800;font-stretch:112%;font-size:21px;line-height:1.15}
+.car-body h3 span{display:block;font-family:var(--texto);font-style:normal;font-weight:400;font-size:14px;color:var(--cinza);margin-top:4px}
+.specs{display:flex;flex-wrap:wrap;gap:6px}
+.specs li{list-style:none;font-size:13px;padding:4px 10px;border-radius:3px;background:var(--grafite2);color:var(--cinza-claro)}
+.specs{margin:0;padding:0}
+.price{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:auto;padding-top:14px;border-top:1px solid var(--linha)}
+.price small{display:block;font-size:12px;color:var(--cinza)}
+.price strong{white-space:nowrap;font-family:var(--display);font-style:italic;font-weight:900;font-stretch:110%;font-size:26px;line-height:1.1}
+.price .btn{min-height:44px;padding:0 16px;font-size:14px;white-space:nowrap}
+.estoque-nota{margin-top:32px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:24px 28px;border:1px dashed var(--linha);border-radius:6px;color:var(--cinza-claro)}
+
+/* servicos */
+.servicos{background:var(--grafite)}
+.serv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+@media(max-width:860px){.serv-grid{grid-template-columns:1fr}}
+.serv{padding:32px 28px;border:1px solid var(--linha);border-radius:6px;background:var(--preto);position:relative;overflow:hidden}
+.serv .num{font-family:var(--display);font-weight:900;font-style:italic;font-stretch:125%;font-size:15px;color:var(--vermelho-texto);letter-spacing:.1em}
+.serv h3{font-family:var(--display);font-weight:900;font-style:italic;font-stretch:120%;font-size:28px;margin:14px 0 10px}
+.serv p{margin:0;color:var(--cinza-claro);font-size:16px}
+
+/* anuncie */
+.anuncie-box{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;background:var(--vermelho);border-radius:8px;padding:56px;position:relative;overflow:hidden}
+.anuncie-box h2{font-size:clamp(32px,4vw,50px);margin:0 0 14px;color:#fff}
+.anuncie-box p{margin:0;color:#fff;font-size:18px;max-width:520px}
+.anuncie-box ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px;counter-reset:p}
+.anuncie-box li{counter-increment:p;display:flex;gap:14px;align-items:flex-start;color:#fff;font-weight:500}
+.anuncie-box li::before{content:counter(p);font-family:var(--display);font-weight:900;font-style:italic;width:34px;height:34px;flex-shrink:0;border-radius:50%;background:var(--preto);display:grid;place-items:center;font-size:15px}
+.anuncie-box .btn{background:var(--preto);color:#fff;margin-top:28px}
+.anuncie-box .btn:hover{background:#000}
+@media(max-width:860px){.anuncie-box{grid-template-columns:1fr;padding:36px 26px}}
+
+/* sobre */
+.sobre-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:center}
+.sobre-foto{position:relative}
+.sobre-foto img{border-radius:6px;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center top;position:relative;z-index:1}
+.sobre-foto::before{content:"";position:absolute;left:-18px;top:28px;bottom:-18px;width:60%;background:var(--vermelho);transform:skewX(-6deg);border-radius:4px}
+.sobre h2{font-size:clamp(34px,4.4vw,54px);margin:12px 0 20px}
+.sobre p{color:var(--cinza-claro);margin:0 0 16px;font-size:18px}
+.assinatura{margin-top:24px;font-family:var(--display);font-style:italic;font-weight:800;font-stretch:115%;font-size:20px}
+.assinatura span{display:block;font-family:var(--texto);font-style:normal;font-weight:400;font-size:14px;color:var(--cinza)}
+@media(max-width:860px){.sobre-grid{grid-template-columns:1fr;gap:44px}.sobre-foto{max-width:420px}}
+
+/* contato */
+.contato{border-top:1px solid var(--linha)}
+.contato-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:start}
+.contato h2{font-size:clamp(38px,5vw,64px);margin:12px 0 18px}
+.contato p{color:var(--cinza-claro);font-size:18px;margin:0 0 30px;max-width:520px}
+.canais{display:flex;flex-direction:column;gap:12px}
+.canal{display:flex;align-items:center;gap:16px;padding:18px 20px;border:1px solid var(--linha);border-radius:6px;text-decoration:none;background:var(--grafite);transition:border-color .2s}
+.canal:hover{border-color:var(--vermelho)}
+.canal svg{width:26px;height:26px;color:var(--vermelho-texto);flex-shrink:0}
+.canal small{display:block;color:var(--cinza);font-size:13px}
+.canal b{font-weight:600}
+@media(max-width:860px){.contato-grid{grid-template-columns:1fr;gap:36px}}
+
+footer{border-top:1px solid var(--linha);padding:32px 0;color:var(--cinza);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+
+.wpp-float{position:fixed;right:20px;bottom:20px;z-index:60;width:60px;height:60px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:transform .2s}
+.wpp-float:hover{transform:scale(1.07)}
+.wpp-float svg{width:32px;height:32px;color:#fff}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.on{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="f" viewBox="0 0 100 100"><polygon points="22,88 37,88 53,12 38,12"/><polygon points="38,12 92,12 89,26 35,26"/><polygon points="31,45 76,45 73,58 28,58"/><polygon points="4,45 24,45 21,58 1,58" opacity=".5"/></symbol>
+  <symbol id="wpp" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.14.3-.35.44-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.5h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.8h-.01a9.8 9.8 0 0 1-5-1.37l-.36-.21-3.72.97 1-3.63-.24-.37a9.8 9.8 0 0 1-1.5-5.23c0-5.42 4.41-9.83 9.84-9.83 2.63 0 5.1 1.03 6.95 2.88a9.77 9.77 0 0 1 2.88 6.96c0 5.42-4.41 9.83-9.84 9.83zm8.37-18.2A11.76 11.76 0 0 0 12.04.13C5.5.13.18 5.45.18 11.99c0 2.09.55 4.13 1.59 5.93L.08 24l6.23-1.63a11.85 11.85 0 0 0 5.72 1.46h.01c6.54 0 11.86-5.32 11.86-11.86 0-3.17-1.23-6.15-3.47-8.39z"/></symbol>
+</svg>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#topo" aria-label="Felipe Motors, início">
+      <svg fill="#E10600" aria-hidden="true"><use href="#f"/></svg>
+      <span class="logo-txt"><b>FELIPE</b><span>MOTORS</span></span>
+    </a>
+    <nav class="menu" aria-label="Principal">
+      <a href="#estoque">Estoque</a>
+      <a href="#servicos">Como funciona</a>
+      <a href="#anuncie">Anuncie grátis</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="btn btn-red" href="https://wa.me/5535991194658?text=Ol%C3%A1%2C%20Felipe!%20Vim%20pelo%20site%20da%20Felipe%20Motors." target="_blank" rel="noopener">
+      <svg aria-hidden="true"><use href="#wpp"/></svg>WhatsApp
+    </a>
+  </div>
+</header>
+
+<main id="topo">
+  <section class="hero" style="padding:0">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="kicker">Corretora de automóveis · São Sebastião do Paraíso</div>
+        <h1 class="display">Carro bom tem nome e <em>sobrenome.</em></h1>
+        <p>Consultoria, intermediação e venda de carros com procedência. Você fala direto com o Felipe, do primeiro contato até a entrega da chave.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-red" href="#estoque">Ver carros disponíveis</a>
+          <a class="btn btn-ghost" href="https://wa.me/5535991194658?text=Ol%C3%A1%2C%20Felipe!%20Estou%20procurando%20um%20carro." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wpp"/></svg>Me ajuda a escolher</a>
+        </div>
+      </div>
+      <div class="hero-media" aria-hidden="true">
+        <div class="stripe s1"></div><div class="stripe s2"></div>
+        <div class="hero-photo"><img src="img/s10.webp" alt="" fetchpriority="high"></div>
+        <div class="hero-tag"><small>Destaque da semana</small><strong>S10 High Country 2025</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="pay">
+    <ul class="wrap">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg>Financiamento em até 60x</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 11h20"/></svg>Cartão de crédito em até 24x</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9h13l-3-3M20 15H7l3 3"/></svg>Aceita seu carro na troca</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>Aceita carta de crédito</li>
+    </ul>
+  </div>
+
+  <section id="estoque">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="kicker">Estoque</div>
+          <h2 class="display">Chegou no pátio</h2>
+        </div>
+        <p>Carros selecionados, com fotos reais. Gostou de algum? Toque em "Quero esse" e fale com o Felipe no WhatsApp.</p>
+      </div>
+
+      <div class="filtros" role="group" aria-label="Filtrar por tipo">
+        <button type="button" data-f="todos" aria-pressed="true">Todos</button>
+        <button type="button" data-f="suv" aria-pressed="false">SUV e picape</button>
+        <button type="button" data-f="seda" aria-pressed="false">Sedã</button>
+        <button type="button" data-f="hatch" aria-pressed="false">Hatch</button>
+      </div>
+
+      <div class="grid" id="grid"></div>
+
+      <div class="estoque-nota reveal">
+        <span>O estoque muda toda semana. Veja todos os carros disponíveis no catálogo do WhatsApp.</span>
+        <a class="btn btn-ghost" href="https://wa.me/c/553591194658" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wpp"/></svg>Ver catálogo completo</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicos" class="servicos">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <div class="kicker">Como funciona</div>
+          <h2 class="display">Do jeito certo, do começo ao fim</h2>
+        </div>
+        <p>Comprar ou vender carro não precisa ser dor de cabeça. Tem alguém cuidando de cada etapa por você.</p>
+      </div>
+      <div class="serv-grid">
+        <article class="serv reveal">
+          <div class="num">01</div>
+          <h3>Consultoria</h3>
+          <p>Você conta o que precisa e quanto quer investir. O Felipe indica o carro certo, compara com a tabela FIPE e simula financiamento e troca.</p>
+        </article>
+        <article class="serv reveal">
+          <div class="num">02</div>
+          <h3>Intermediação</h3>
+          <p>Negociação entre comprador e vendedor com transparência: vistoria, documentação e pagamento acompanhados até a transferência.</p>
+        </article>
+        <article class="serv reveal">
+          <div class="num">03</div>
+          <h3>Venda</h3>
+          <p>Carros com procedência, fotos reais e test drive. Financiamento, cartão de crédito, carta de crédito e troca pelo seu usado.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="anuncie">
+    <div class="wrap">
+      <div class="anuncie-box reveal">
+        <div>
+          <div class="kicker" style="color:#fff">Quer vender seu carro?</div>
+          <h2 class="display" style="margin-top:12px">Anuncie grátis com a Felipe Motors</h2>
+          <p>Seu carro divulgado para milhares de seguidores, com fotos e ficha completa.</p>
+          <a class="btn" href="https://wa.me/5535991194658?text=Ol%C3%A1%2C%20Felipe!%20Quero%20anunciar%20meu%20carro." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wpp"/></svg>Quero anunciar meu carro</a>
+        </div>
+        <ol>
+          <li>Mande fotos, ano, km e o valor que você quer pelo WhatsApp.</li>
+          <li>O Felipe avalia, compara com a FIPE e monta o anúncio.</li>
+          <li>Seu carro vai para o Instagram, o catálogo e o Marketplace.</li>
+          <li>Os interessados chegam filtrados e a negociação é acompanhada.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre" class="sobre" style="padding-top:24px">
+    <div class="wrap sobre-grid">
+      <div class="sobre-foto reveal"><img src="img/felipe.webp" alt="Felipe, consultor da Felipe Motors"></div>
+      <div class="reveal">
+        <div class="kicker">Quem atende você</div>
+        <h2 class="display">Prazer, Felipe.</h2>
+        <p>A Paraíso Motors agora é Felipe Motors. O nome mudou, o jeito de atender continua o mesmo: atendimento pessoal, conversa franca e o melhor negócio para os dois lados.</p>
+        <p>Cada carro é escolhido a dedo, com parceiros de confiança da região, e cada cliente é atendido do primeiro "oi" no WhatsApp até a entrega da chave.</p>
+        <div class="assinatura">Felipe <span>Felipe Motors · Consultoria · Intermediação · Venda</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato" class="contato">
+    <div class="wrap contato-grid">
+      <div class="reveal">
+        <div class="kicker">Contato</div>
+        <h2 class="display">Bora fazer negócio?</h2>
+        <p>Chama no WhatsApp para saber de um carro, fazer uma proposta, marcar um test drive ou anunciar o seu.</p>
+        <a class="btn btn-red" href="https://wa.me/5535991194658?text=Ol%C3%A1%2C%20Felipe!%20Vim%20pelo%20site%20da%20Felipe%20Motors." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wpp"/></svg>Chamar no WhatsApp</a>
+      </div>
+      <div class="canais reveal">
+        <a class="canal" href="https://wa.me/5535991194658" target="_blank" rel="noopener">
+          <svg aria-hidden="true"><use href="#wpp"/></svg>
+          <span><small>WhatsApp</small><b>(35) 9 9119-4658</b></span>
+        </a>
+        <a class="canal" href="https://www.instagram.com/paraisomotorssp/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+          <span><small>Instagram</small><b>@paraisomotorssp</b></span>
+        </a>
+        <div class="canal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          <span><small>Atendimento</small><b>São Sebastião do Paraíso – MG</b></span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#topo" aria-label="Felipe Motors, voltar ao topo">
+      <svg fill="#E10600" aria-hidden="true"><use href="#f"/></svg>
+      <span class="logo-txt"><b>FELIPE</b><span>MOTORS</span></span>
+    </a>
+    <span>© 2026 Felipe Motors · Antiga Paraíso Motors · Site por AYO Marketing Integrado</span>
+  </div>
+</footer>
+
+<a class="wpp-float" href="https://wa.me/5535991194658?text=Ol%C3%A1%2C%20Felipe!%20Vim%20pelo%20site%20da%20Felipe%20Motors." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg aria-hidden="true"><use href="#wpp"/></svg></a>
+
+<script>
+const carros = [
+  {nome:"Chevrolet S10 High Country", versao:"2.8 Turbo Diesel 4x4 · Automática", tipo:"suv", img:"s10", ano:"2025/2025", tags:["8.000 km","Único dono","Garantia de fábrica"], preco:"R$ 260.000", selo:"Top de linha"},
+  {nome:"Mercedes-Benz CLA 200", versao:"Progressive 1.3 Turbo MHEV · Automático", tipo:"seda", img:"cla", ano:"2025", tags:["41.000 km","Único dono","Revisões na concessionária"], preco:"Consulte", obs:"Tabela FIPE R$ 235.000", selo:"Garantia de 3 anos"},
+  {nome:"BYD Song Plus GS DM", versao:"1.5 Híbrido · Automático", tipo:"suv", img:"byd", ano:"2023/2024", tags:["52.000 km","Segundo dono","Branco"], preco:"R$ 159.000", obs:"Aceita ofertas", selo:"Híbrido"},
+  {nome:"Volkswagen T-Cross Highline", versao:"250 TSI 1.4 Turbo · Automático", tipo:"suv", img:"tcross", ano:"2023/2024", tags:["Versão completa","Muito conservado"], preco:"R$ 121.900", obs:"Preço de tabela FIPE"},
+  {nome:"Fiat Punto Attractive", versao:"1.4 Flex · Manual", tipo:"hatch", img:"punto", ano:"2011", tags:["IPVA pago","Revisões em dia","Multimídia"], preco:"R$ 31.900"},
+  {nome:"Toyota Corolla XEi", versao:"1.8 Gasolina · Manual", tipo:"seda", img:"corolla", ano:"2000/2000", tags:["169.000 km","Não paga IPVA","Prata"], preco:"R$ 29.900", selo:"Colecionador"}
+];
+const wpp = n => "https://wa.me/5535991194658?text=" + encodeURIComponent("Olá, Felipe! Vi no site o " + n + " e tenho interesse.");
+const grid = document.getElementById("grid");
+grid.innerHTML = carros.map(c => `
+  <article class="car reveal" data-tipo="${c.tipo}">
+    <div class="car-img">
+      <img src="img/${c.img}.webp" alt="${c.nome} ${c.ano}" loading="lazy">
+      ${c.selo ? `<span class="badge">${c.selo}</span>` : ""}
+    </div>
+    <div class="car-body">
+      <h3>${c.nome}<span>${c.versao}</span></h3>
+      <ul class="specs"><li>${c.ano}</li>${c.tags.map(t => `<li>${t}</li>`).join("")}</ul>
+      <div class="price">
+        <div><small>${c.obs || "À vista"}</small><strong>${c.preco}</strong></div>
+        <a class="btn btn-red" href="${wpp(c.nome + " " + c.ano)}" target="_blank" rel="noopener">Quero esse</a>
+      </div>
+    </div>
+  </article>`).join("");
+
+document.querySelectorAll(".filtros button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".filtros button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  const f = b.dataset.f;
+  document.querySelectorAll(".car").forEach(c => c.hidden = !(f === "todos" || c.dataset.tipo === f));
+}));
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }), {threshold: .12});
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
